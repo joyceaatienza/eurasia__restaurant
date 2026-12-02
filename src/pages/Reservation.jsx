@@ -1490,7 +1490,7 @@ function Reservation() {
                                 </p>
                               ) : (
                                 <p className="text-xs text-neutral-500 font-[Prata] mt-1">
-                                  Max: {maxPax} pax
+                                  Maximum: {maxPax} pax
                                 </p>
                               )}
                             </>

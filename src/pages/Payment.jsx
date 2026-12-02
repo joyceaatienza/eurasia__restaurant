@@ -400,7 +400,14 @@ function Payment() {
             {/* ORDER SCREEN */}
             {screen === 'order' && orderItems.length > 0 && (
               <div className="grid grid-cols-1 gap-6">
-                <div className="bg-white rounded-2xl shadow-sm p-5 border border-neutral-200/80"><div className="max-w-xs mx-auto"><div className="w-full text-center bg-neutral-100 rounded-md px-4 py-3.5 font-[Prata] text-[#1d080f]">{user?.full_name}</div></div></div>
+                {/* Name display */}
+                <div className="bg-white rounded-2xl shadow-sm p-5 border border-neutral-200/80">
+                  <div className="max-w-xs mx-auto">
+                    <div className="w-full text-center bg-neutral-100 rounded-md px-4 py-3.5 font-[Prata] text-[#1d080f]">
+                      {user?.full_name}
+                    </div>
+                  </div>
+                </div>
                 {advance && (
                   <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-xs text-left">
                     <p className="font-[Prata] font-bold text-[#1d080f] mb-1">Advance Order</p>
@@ -636,9 +643,8 @@ function Payment() {
       )}
 
       {toast.message && (
-        <div style={{ position: 'fixed', bottom: 28, right: 28, background: toast.tone === 'error' ? '#c0392b' : '#2e5a2e', color: '#fff', padding: '16px 20px', borderRadius: 14, boxShadow: '0 8px 24px rgba(0,0,0,0.2)', display: 'flex', alignItems: 'flex-start', gap: 12, zIndex: 140, maxWidth: 340 }} className="font-sans">
-          <span style={{ background: 'rgba(255,255,255,0.2)', borderRadius: 10, width: 36, height: 36, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{toast.tone === 'error' ? <X size={20} /> : <CheckCircle2 size={20} />}</span>
-          <div><div className="text-sm font-bold leading-tight">{toast.tone === 'error' ? 'Please check' : 'Success'}</div><div className="text-xs text-white/95 leading-snug mt-0.5">{toast.message}</div></div>
+        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold font-[Prata] transition-all ${toast.tone === 'error' ? 'bg-[#c0392b] text-white' : 'bg-[#2e5a2e] text-white'}`}>
+          {toast.message}
         </div>
       )}
     </div>

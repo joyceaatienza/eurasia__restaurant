@@ -1455,96 +1455,6 @@ function HistoryView({ reservations, onViewProof, isMobile }) {
 }
 
 /* ---------------------------------------------------------------- */
-/* Guests — reserved arrivals plus walk-ins                          */
-/* ---------------------------------------------------------------- */
-function GuestCard({ counts, onAddWalkIn, busy, isToday, isMobile }) {
-  const [input, setInput] = useState("");
-
-  const handleAdd = async () => {
-    const value = Number(input);
-    if (!value || value < 1) return;
-    await onAddWalkIn(value);
-    setInput("");
-  };
-
-  return (
-    <Card
-      style={{
-        display: "flex",
-        alignItems: isMobile ? "stretch" : "center",
-        justifyContent: "space-between",
-        gap: isMobile ? 14 : 20,
-        flexDirection: isMobile ? "column" : "row",
-        flexWrap: "wrap",
-        padding: isMobile ? 16 : 22,
-      }}
-    >
-      <div style={{ textAlign: "left" }}>
-        <div style={{ fontSize: 12, color: C.inkSoft, fontFamily: FONT, marginBottom: 4 }}>
-          {isToday ? "Guests Today" : "Guests"}
-        </div>
-        <div
-          style={{ fontSize: isMobile ? 28 : 34, fontFamily: FONT, color: C.ink, lineHeight: 1.1, WebkitTextStroke: "0.5px " + C.ink }}
-        >
-          {counts.total}
-        </div>
-        <div style={{ fontSize: 11.5, color: C.inkSoft, fontFamily: FONT, marginTop: 4 }}>
-          {counts.reserved} reserved · {counts.walk_in} walk-in
-        </div>
-      </div>
-
-      {!isToday ? (
-        <span style={{ fontSize: 11.5, color: C.inkSoft, fontFamily: FONT, fontStyle: "italic" }}>
-          Walk-ins can only be logged for this day
-        </span>
-      ) : (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 12, color: C.inkSoft, fontFamily: FONT }}>Walk-in guests</span>
-          <input
-            type="number"
-            min="1"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleAdd()}
-            placeholder="0"
-            style={{
-              width: 70,
-              padding: "8px 12px",
-              borderRadius: 8,
-              border: `1px solid ${C.hair}`,
-              fontSize: 13,
-              fontFamily: FONT,
-              color: C.ink,
-              textAlign: "center",
-              outline: "none",
-            }}
-          />
-          <button
-            onClick={handleAdd}
-            disabled={busy || !input}
-            style={{
-              border: "none",
-              borderRadius: 8,
-              padding: "9px 20px",
-              fontSize: 12.5,
-              fontWeight: 700,
-              fontFamily: FONT,
-              background: C.void,
-              color: "#f5e9d8",
-              cursor: busy || !input ? "not-allowed" : "pointer",
-              opacity: busy || !input ? 0.5 : 1,
-              flex: isMobile ? 1 : "none",
-            }}
-          >
-            {busy ? "Adding..." : "Add"}
-          </button>
-        </div>
-      )}
-    </Card>
-  );
-}
-
-/* ---------------------------------------------------------------- */
 /* Day view — two lists for the day on screen:                        */
 /*   1. Reservations to Confirm: bookings submitted that day, pending  */
 /*   2. Reservations for the day: everything scheduled on that date    */
@@ -1557,6 +1467,62 @@ function bookedTime(r) {
   return r.createdAt
     ? r.createdAt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
     : "—";
+}
+
+function GuestCard({ counts, onAddWalkIn, busy, isToday, isMobile }) {
+  const [input, setInput] = useState("");
+
+  const handleAdd = async () => {
+    const value = Number(input);
+    if (!value || value < 1) return;
+    await onAddWalkIn(value);
+    setInput("");
+  };
+
+  return (
+    <Card style={{ padding: isMobile ? 16 : 22 }}>
+      {/* Top row: guest count + walk-in input */}
+      <div style={{ display: "flex", alignItems: isMobile ? "stretch" : "center", justifyContent: "space-between", gap: isMobile ? 14 : 20, flexDirection: isMobile ? "column" : "row", flexWrap: "wrap", marginBottom: 16, paddingBottom: 16, borderBottom: `1px solid ${C.hair}` }}>
+        <div style={{ textAlign: "left" }}>
+          <div style={{ fontSize: 12, color: C.inkSoft, fontFamily: FONT, marginBottom: 4 }}>
+            {isToday ? "Guests Today" : "Guests"}
+          </div>
+          <div style={{ fontSize: isMobile ? 28 : 34, fontFamily: FONT, color: C.ink, lineHeight: 1.1, WebkitTextStroke: "0.5px " + C.ink }}>
+            {counts.total}
+          </div>
+          <div style={{ fontSize: 11.5, color: C.inkSoft, fontFamily: FONT, marginTop: 4 }}>
+            {counts.reserved} reserved · {counts.walk_in} walk-in
+          </div>
+        </div>
+
+        {!isToday ? (
+          <span style={{ fontSize: 11.5, color: C.inkSoft, fontFamily: FONT, fontStyle: "italic" }}>
+            Walk-ins can only be logged for today
+          </span>
+        ) : (
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 12, color: C.inkSoft, fontFamily: FONT }}>Walk-in guests</span>
+            <input
+              type="number"
+              min="1"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleAdd()}
+              placeholder="0"
+              style={{ width: 70, padding: "8px 12px", borderRadius: 8, border: `1px solid ${C.hair}`, fontSize: 13, fontFamily: FONT, color: C.ink, textAlign: "center", outline: "none" }}
+            />
+            <button
+              onClick={handleAdd}
+              disabled={busy || !input}
+              style={{ border: "none", borderRadius: 8, padding: "9px 20px", fontSize: 12.5, fontWeight: 700, fontFamily: FONT, background: C.void, color: "#f5e9d8", cursor: busy || !input ? "not-allowed" : "pointer", opacity: busy || !input ? 0.5 : 1, flex: isMobile ? 1 : "none" }}
+            >
+              {busy ? "Adding..." : "Add"}
+            </button>
+          </div>
+        )}
+      </div>
+    </Card>
+  );
 }
 
 function DayView({ selectedISO, reservations, markStatus, highlightId, highlightRef, onViewProof, isMobile, onRemark, onBlockTime }) {
@@ -2203,8 +2169,9 @@ export default function Reservations({ embedded = false, highlightTarget = null,
         </div>
         )}
 
-        {/* Search by guest name, contact number, or email */}
-        <div style={{ position: "relative", width: "100%", maxWidth: isMobile ? "none" : 420 }}>
+        {/* Search bar */}
+        <div style={{ display: "flex", gap: 10, alignItems: "center", width: "100%" }}>
+          <div style={{ position: "relative", flex: 1, maxWidth: isMobile ? "none" : 420 }}>
           <Search
             size={16}
             style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: C.inkSoft, pointerEvents: "none" }}
@@ -2237,6 +2204,7 @@ export default function Reservations({ embedded = false, highlightTarget = null,
               <X size={16} />
             </button>
           )}
+          </div>
         </div>
 
         {!isHistory && !isSearching && (
